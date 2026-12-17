@@ -1,0 +1,31 @@
+---
+sidebar_position: 1
+---
+
+# Como funciona
+
+Este site lista automaticamente os repositórios públicos da conta [victorfpereira](https://github.com/victorfpereira) cujo nome termina com **`-lab`**.
+
+## Regra de portfólio
+
+| Critério | Incluído? |
+| --- | --- |
+| Nome termina com `-lab` | Sim |
+| Repositório público | Sim |
+| Projetos corporativos ou outros nomes | Não |
+
+Exemplos que entram: `rabbitmq-lab`, `kafka-lab`, `springbatch-lab`.
+
+## Quando um novo lab aparece aqui
+
+1. Crie um repositório público no GitHub com nome `*-lab`.
+2. O site busca a lista na **API do GitHub** durante o build do Docusaurus.
+3. Um workflow no GitHub Actions recompila o site **diariamente** (e a cada push em `main`), publicando no GitHub Pages.
+
+Não é preciso editar este site manualmente para cada lab novo — basta seguir a convenção de nome.
+
+## Stack
+
+- [Docusaurus](https://docusaurus.io/) (site estático)
+- GitHub REST API no build
+- GitHub Pages para hospedagem
