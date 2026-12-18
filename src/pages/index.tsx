@@ -1,47 +1,130 @@
 import type {ReactNode} from 'react';
-import clsx from 'clsx';
 import Link from '@docusaurus/Link';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
-import LabGrid from '@site/src/components/LabGrid';
+import {usePluginData} from '@docusaurus/useGlobalData';
+import {profile} from '@site/src/data/profile';
+import type {LabRepository} from '@site/plugins/github-labs-plugin';
+import {PLUGIN_NAME} from '@site/plugins/github-labs-plugin';
 
 import styles from './index.module.css';
 
-function HomepageHeader() {
-  const {siteConfig} = useDocusaurusContext();
-  return (
-    <header className={clsx('hero hero--primary', styles.heroBanner)}>
-      <div className="container">
-        <Heading as="h1" className="hero__title">
-          {siteConfig.title}
-        </Heading>
-        <p className="hero__subtitle">{siteConfig.tagline}</p>
-        <p className={styles.lead}>
-          Repositórios com sufixo <code>-lab</code> descobertos automaticamente
-          no GitHub a cada build.
-        </p>
-        <div className={styles.buttons}>
-          <Link
-            className="button button--secondary button--lg"
-            to="/docs/como-funciona">
-            Como funciona
-          </Link>
-        </div>
-      </div>
-    </header>
-  );
-}
+type PluginGlobalData = {
+  labs: LabRepository[];
+};
 
 export default function Home(): ReactNode {
-  const {siteConfig} = useDocusaurusContext();
+  const data = usePluginData(PLUGIN_NAME) as PluginGlobalData | undefined;
+  const labCount = data?.labs.length ?? 0;
+
   return (
     <Layout
-      title={siteConfig.title}
-      description="Catálogo de laboratórios de portfólio: RabbitMQ, Kafka, Spring Batch e mais.">
-      <HomepageHeader />
+      title={profile.name}
+      description={`${profile.role}. Portfólio com labs em Java, mensageria e arquitetura.`}>
+      <header className={styles.hero}>
+        <div className="container">
+          <div className={styles.heroInner}>
+            <Heading as="h1" className={styles.name}>
+              {profile.name}
+            </Heading>
+            <p className={styles.role}>{profile.role}</p>
+            <p className={styles.summary}>{profile.summary}</p>
+            <p className={styles.meta}>
+              <span>{profile.location}</span>
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+              <a href={profile.linkedin}>LinkedIn</a>
+              <a href={profile.github}>GitHub</a>
+            </p>
+            <div className={styles.actions}>
+              <Link className="button button--primary button--lg" to="/labs">
+                Ver labs{labCount > 0 ? ` (${labCount})` : ''}
+              </Link>
+              <Link
+                className="button button--secondary button--lg"
+                href={profile.cvPath}>
+                Baixar currículo
+              </Link>
+            </div>
+          </div>
+        </div>
+      </header>
+
       <main>
-        <LabGrid />
+        <section className={styles.section}>
+          <div className="container">
+            <Heading as="h2" className={styles.sectionTitle}>
+              Especialidades
+            </Heading>
+            <p className={styles.sectionLead}>
+              O recorte que mais aparece no trabalho e nos laboratórios.
+            </p>
+            <div className={styles.skillGrid}>
+              {profile.skills.map((group) => (
+                <div key={group.group} className={styles.skillGroup}>
+                  <h3>{group.group}</h3>
+                  <ul className={styles.chips}>
+                    {group.items.map((item) => (
+                      <li key={item} className={styles.chip}>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className={`${styles.section} ${styles.sectionAlt}`}>
+          <div className="container">
+            <Heading as="h2" className={styles.sectionTitle}>
+              Experiência
+            </Heading>
+            <p className={styles.sectionLead}>
+              Trajetória recente em sistemas críticos, liderança técnica e
+              back-end Java.
+            </p>
+            <ol className={styles.timeline}>
+              {profile.experience.map((job) => (
+                <li key={`${job.company}-${job.period}`} className={styles.job}>
+                  <p className={styles.period}>{job.period}</p>
+                  <div>
+                    <h3>{job.role}</h3>
+                    <p className={styles.jobMeta}>
+                      {job.company} · {job.place}
+                    </p>
+                    <ul>
+                      {job.highlights.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className={styles.earlier}>{profile.earlier}</p>
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <div className="container">
+            <Heading as="h2" className={styles.sectionTitle}>
+              Formação
+            </Heading>
+            <div className={styles.eduGrid}>
+              <ul>
+                {profile.education.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <ul>
+                {profile.languages.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
       </main>
     </Layout>
   );

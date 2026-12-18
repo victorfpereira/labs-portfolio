@@ -3,8 +3,8 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
-  title: 'Labs Portfolio',
-  tagline: 'Laboratórios de portfólio em Java, mensageria e arquitetura',
+  title: 'Victor Freire',
+  tagline: 'Engenheiro de Software Sênior e Líder Técnico',
   favicon: 'img/favicon.ico',
 
   future: {
@@ -50,12 +50,22 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'Labs Portfolio',
+      title: 'Victor Freire',
       logo: {
-        alt: 'Labs Portfolio',
+        alt: 'Victor Freire',
         src: 'img/logo.svg',
       },
       items: [
+        {
+          to: '/',
+          label: 'Sobre',
+          position: 'left',
+        },
+        {
+          to: '/labs',
+          label: 'Labs',
+          position: 'left',
+        },
         {
           type: 'docSidebar',
           sidebarId: 'docsSidebar',
@@ -67,19 +77,22 @@ const config: Config = {
           label: 'GitHub',
           position: 'right',
         },
-        {
-          href: 'https://github.com/victorfpereira/labs-portfolio',
-          label: 'Código deste site',
-          position: 'right',
-        },
       ],
     },
     footer: {
       style: 'dark',
       links: [
         {
-          title: 'Documentação',
+          title: 'Portfólio',
           items: [
+            {
+              label: 'Sobre',
+              to: '/',
+            },
+            {
+              label: 'Labs',
+              to: '/labs',
+            },
             {
               label: 'Como funciona',
               to: '/docs/como-funciona',
@@ -87,20 +100,24 @@ const config: Config = {
           ],
         },
         {
-          title: 'GitHub',
+          title: 'Contato',
           items: [
             {
-              label: 'Perfil',
+              label: 'LinkedIn',
+              href: 'https://linkedin.com/in/developervf',
+            },
+            {
+              label: 'GitHub',
               href: 'https://github.com/victorfpereira',
             },
             {
-              label: 'labs-portfolio',
-              href: 'https://github.com/victorfpereira/labs-portfolio',
+              label: 'E-mail',
+              href: 'mailto:victor.desenvolvedor@gmail.com',
             },
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Victor Ferreira. Construído com Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Victor Freire. Construído com Docusaurus.`,
     },
     prism: {
       theme: prismThemes.github,
