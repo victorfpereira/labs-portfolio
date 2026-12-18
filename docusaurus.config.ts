@@ -4,7 +4,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
   title: 'Victor Freire',
-  tagline: 'Engenheiro de Software Sênior e Líder Técnico',
+  tagline: 'Engenheiro de Software Sênior',
   favicon: 'img/favicon.ico',
 
   future: {

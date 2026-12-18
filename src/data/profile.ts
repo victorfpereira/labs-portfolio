@@ -1,22 +1,22 @@
 export const profile = {
   name: 'Victor Freire',
-  fullName: 'Victor Freire de Menezes Guedes Pereira',
-  role: 'Engenheiro de Software Sênior e Líder Técnico',
+  fullName: 'Victor F. de M. G. Pereira',
+  role: 'Engenheiro de Software Sênior',
   location: 'Manaus, AM',
   email: 'victor.desenvolvedor@gmail.com',
   linkedin: 'https://linkedin.com/in/developervf',
   github: 'https://github.com/victorfpereira',
   cvPath: '/cv/Victor_Freire_Dev_Java_2026.pdf',
   summary:
-    'Mais de 10 anos construindo APIs e serviços back-end em Java e Spring Boot, com passagem por sistemas críticos de alta disponibilidade no setor financeiro. Trabalho com microsserviços, integrações API-first, Kafka, segurança, observabilidade e definição de padrões técnicos — e uso os labs deste site para documentar essa prática.',
+    'Sou engenheiro de software sênior, com mais de 10 anos em Java e Spring Boot. Também mexo em Angular, React, Node.js e TypeScript quando o produto pede. Já passei por sistema financeiro de alta disponibilidade, P&D e chão de fábrica. No dia a dia trabalho com monólito, microsserviço, API-first, mensageria, segurança e observabilidade. Os labs deste site são o lugar em que eu registro o que estou estudando.',
   skills: [
     {
       group: 'Back-end',
-      items: ['Java 21+', 'Spring Boot', 'Spring Security', 'Spring Batch', 'JPA / Hibernate'],
+      items: ['Java 8, 11, 17, 21+', 'Spring Boot', 'Spring Security', 'Spring Batch', 'JPA / Hibernate'],
     },
     {
       group: 'Arquitetura',
-      items: ['Microsserviços', 'API-first', 'API Gateway', 'BFF', 'SAGA', 'DDD', 'Kafka'],
+      items: ['Microsserviços', 'API-first', 'API Gateway', 'BFF', 'SAGA', 'DDD', 'Event Driven Architecture'],
     },
     {
       group: 'Qualidade',
