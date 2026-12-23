@@ -8,25 +8,48 @@ export const profile = {
   github: 'https://github.com/victorfpereira',
   years: '10+',
   intro:
-    'Engenheiro de software sênior em Java e Spring Boot. Trabalho com sistemas financeiros, P&D e chão de fábrica, em Manaus.',
-  summary:
-    'No dia a dia projeto e mantenho APIs, monólitos e microsserviços com API-first, mensageria, segurança e observabilidade. Também uso Angular, React, Node.js e TypeScript quando o produto pede. Os labs deste site registram o que estou estudando.',
+    'Há mais de 10 anos desenvolvo sistemas críticos que não podem parar — de aplicações de chão de fábrica a projetos de alta disponibilidade no setor financeiro.',
+  about: [
+    'Sou engenheiro da computação. Minha especialidade é back-end e arquitetura com Java (17/21+) e Spring Boot. No dia a dia também uso Node.js, Angular e React. Tenho vivência em modernização de legado, microsserviços, pipelines CI/CD com Jenkins, containerização com Docker e Kubernetes, e integração via mensageria com Kafka.',
+    'O que me diferencia: entrego código seguro, testável e observável — com Spring Security, JWT, JUnit, Mockito, Grafana e Prometheus — em ambientes onde erro não é opção.',
+    'Antes do chão de fábrica, passei por carteira de créditos com Kafka, Spring Batch, SQL Server e Redis, liderei a arquitetura técnica de um projeto de P&D com IA e atuei como referência técnica e mentor em times ágeis.',
+    'Estou aberto a conversas sobre desafios remotos como Engenheiro de Software Sênior, no back-end ou full stack. Os labs deste site registram o que estou estudando.',
+  ],
   skills: [
     {
-      group: 'Back-end',
-      items: ['Java 8, 11, 17, 21+', 'Spring Boot', 'Spring Security', 'Spring Batch', 'JPA / Hibernate'],
+      group: 'Back-end e arquitetura',
+      items: [
+        'Java 11, 17, 21+',
+        'Spring Boot',
+        'Spring Batch',
+        'Spring Security',
+        'Microsserviços',
+        'APIs REST',
+      ],
     },
     {
-      group: 'Arquitetura',
-      items: ['Microsserviços', 'API-first', 'API Gateway', 'BFF', 'SAGA', 'DDD', 'Event Driven Architecture'],
+      group: 'Front-end',
+      items: ['Angular', 'React', 'Node.js'],
     },
     {
-      group: 'Qualidade',
-      items: ['JUnit', 'Mockito', 'OpenAPI', 'JWT', 'Grafana', 'Prometheus'],
+      group: 'Cloud e DevOps',
+      items: ['Docker', 'Kubernetes', 'Jenkins (CI/CD)'],
     },
     {
-      group: 'Dados e plataforma',
-      items: ['PostgreSQL', 'SQL Server', 'Redis', 'Docker', 'Jenkins', 'GitHub Actions'],
+      group: 'Bancos de dados',
+      items: ['PostgreSQL', 'SQL Server', 'Redis'],
+    },
+    {
+      group: 'Segurança, mensageria e qualidade',
+      items: [
+        'JWT',
+        'Apache Kafka',
+        'JUnit',
+        'Mockito',
+        'SonarQube',
+        'Grafana',
+        'Prometheus',
+      ],
     },
   ],
   experience: [

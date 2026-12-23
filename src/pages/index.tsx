@@ -23,7 +23,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title={profile.name}
-      description={`${profile.role}. Portfólio com labs de estudo em Java, mensageria e arquitetura.`}>
+      description={`${profile.role}. Sistemas críticos, Java e Spring Boot, com labs de estudo em mensageria e arquitetura.`}>
       <header className={styles.hero}>
         <div className="container">
           <div className={styles.heroInner}>
@@ -33,7 +33,6 @@ export default function Home(): ReactNode {
                 {profile.name}
               </Heading>
               <p className={styles.intro}>{profile.intro}</p>
-              <p className={styles.summary}>{profile.summary}</p>
               <ul className={styles.facts}>
                 <li>
                   <strong>{profile.years}</strong>
@@ -75,6 +74,19 @@ export default function Home(): ReactNode {
       <main>
         <section className={styles.section}>
           <div className="container">
+            <Heading as="h2" className={styles.sectionTitle}>
+              Sobre
+            </Heading>
+            <div className={styles.about}>
+              {profile.about.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className={`${styles.section} ${styles.sectionAlt}`}>
+          <div className="container">
             <div className={styles.sectionHead}>
               <Heading as="h2" className={styles.sectionTitle}>
                 Labs de estudo
@@ -102,7 +114,7 @@ export default function Home(): ReactNode {
           </div>
         </section>
 
-        <section className={`${styles.section} ${styles.sectionAlt}`}>
+        <section className={styles.section}>
           <div className="container">
             <Heading as="h2" className={styles.sectionTitle}>
               Especialidades
@@ -127,7 +139,7 @@ export default function Home(): ReactNode {
           </div>
         </section>
 
-        <section className={styles.section}>
+        <section className={`${styles.section} ${styles.sectionAlt}`}>
           <div className="container">
             <Heading as="h2" className={styles.sectionTitle}>
               Experiência
