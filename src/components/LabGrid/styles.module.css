@@ -1,10 +1,10 @@
 .section {
-  padding: 2rem 0 4rem;
+  padding: 2.4rem 0 4.5rem;
 }
 
 .count {
-  margin: 0 0 1.5rem;
-  color: var(--ifm-color-emphasis-600);
+  margin: 0 0 1.4rem;
+  color: var(--site-muted);
   font-size: 0.95rem;
 }
 
@@ -13,8 +13,8 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
 }
 
 .gridItem {
@@ -23,5 +23,11 @@
 
 .empty {
   text-align: center;
-  color: var(--ifm-color-emphasis-600);
+  color: var(--site-muted);
+}
+
+@media screen and (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
 }

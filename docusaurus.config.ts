@@ -47,6 +47,7 @@ const config: Config = {
   themeConfig: {
     image: 'img/docusaurus-social-card.jpg',
     colorMode: {
+      defaultMode: 'dark',
       respectPrefersColorScheme: true,
     },
     navbar: {
@@ -68,10 +69,9 @@ const config: Config = {
           position: 'left',
         },
         {
-          type: 'docSidebar',
-          sidebarId: 'docsSidebar',
-          position: 'left',
-          label: 'Como funciona',
+          href: 'https://linkedin.com/in/developervf',
+          label: 'LinkedIn',
+          position: 'right',
         },
         {
           href: 'https://github.com/victorfpereira',
@@ -118,7 +118,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Victor Freire. Construído com Docusaurus.`,
+      copyright: `© ${new Date().getFullYear()} Victor Freire. Labs públicos de estudo em Java, mensageria e arquitetura.`,
     },
     prism: {
       theme: prismThemes.github,

@@ -1,17 +1,19 @@
 .hero {
-  padding: 3rem 0 3.25rem;
+  padding: 4.5rem 0 4rem;
   background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--ifm-color-primary) 16%, var(--ifm-background-color)) 0%,
-      var(--ifm-background-color) 100%
-    );
+    radial-gradient(
+      900px 420px at 88% 12%,
+      color-mix(in srgb, var(--ifm-color-primary) 22%, transparent),
+      transparent 62%
+    ),
+    var(--site-hero);
+  border-bottom: 1px solid var(--site-line);
 }
 
 .heroInner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(180px, 260px);
-  gap: 2rem 2.5rem;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 340px);
+  gap: 2.5rem 3.5rem;
   align-items: center;
 }
 
@@ -19,53 +21,59 @@
   min-width: 0;
 }
 
-.portrait {
-  display: block;
-  width: 100%;
-  max-width: 260px;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  object-position: center;
-  justify-self: end;
-  border-radius: 1.25rem;
-  border: 3px solid color-mix(in srgb, var(--ifm-color-primary) 35%, var(--ifm-background-color));
-  box-shadow: 0 12px 28px color-mix(in srgb, #000 18%, transparent);
-}
-
-.role {
-  margin: 0 0 0.5rem;
-  color: var(--ifm-color-primary-darkest);
-  font-size: 1.05rem;
+.kicker {
+  margin: 0 0 0.85rem;
+  color: var(--ifm-color-primary);
+  font-size: 0.92rem;
   font-weight: 600;
-}
-
-[data-theme='dark'] .role {
-  color: var(--ifm-color-primary-lightest);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .name {
   margin: 0 0 1rem;
-  font-size: clamp(2.2rem, 5vw, 3.4rem);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.8rem, 6vw, 4.6rem);
+  line-height: 0.95;
+}
+
+.intro {
+  margin: 0 0 0.85rem;
+  max-width: 36rem;
+  font-size: 1.2rem;
+  line-height: 1.5;
 }
 
 .summary {
-  margin: 0 0 1.25rem;
-  max-width: 42rem;
-  font-size: 1.08rem;
-  line-height: 1.65;
-  color: var(--ifm-color-emphasis-800);
+  margin: 0 0 1.5rem;
+  max-width: 38rem;
+  color: var(--site-muted);
+  font-size: 1.02rem;
 }
 
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
   margin: 0 0 1.75rem;
-  color: var(--ifm-color-emphasis-700);
-  font-size: 0.95rem;
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  padding: 0.85rem 0.9rem;
+  border: 1px solid var(--site-line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--site-card) 82%, transparent);
+}
+
+.facts strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.facts span {
+  color: var(--site-muted);
+  font-size: 0.82rem;
 }
 
 .actions {
@@ -74,35 +82,77 @@
   gap: 0.75rem;
 }
 
+.portrait {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 18%;
+  justify-self: end;
+  border-radius: 28px;
+  border: 1px solid var(--site-line);
+  box-shadow: var(--site-shadow);
+}
+
 .section {
-  padding: 2.75rem 0;
+  padding: 4.25rem 0;
 }
 
 .sectionAlt {
-  background: var(--ifm-color-emphasis-100);
+  background: color-mix(in srgb, var(--ifm-color-emphasis-200) 55%, var(--ifm-background-color));
+  border-top: 1px solid var(--site-line);
+  border-bottom: 1px solid var(--site-line);
+}
+
+.sectionHead {
+  margin-bottom: 1.75rem;
 }
 
 .sectionTitle {
-  margin: 0 0 0.4rem;
-  font-size: 1.55rem;
-  letter-spacing: -0.02em;
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.8rem, 3vw, 2.35rem);
 }
 
 .sectionLead {
   margin: 0 0 1.75rem;
   max-width: 40rem;
-  color: var(--ifm-color-emphasis-700);
+  color: var(--site-muted);
+}
+
+.labGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.emptyLabs {
+  margin: 0;
+  color: var(--site-muted);
 }
 
 .skillGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.5rem 1.25rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.skillGroup {
+  padding: 1.15rem 1.1rem 1.2rem;
+  border: 1px solid var(--site-line);
+  border-radius: 16px;
+  background: var(--site-card);
 }
 
 .skillGroup h3 {
-  margin: 0 0 0.7rem;
+  margin: 0 0 0.8rem;
+  font-family: var(--ifm-font-family-base);
   font-size: 0.95rem;
+  letter-spacing: 0;
 }
 
 .chips {
@@ -115,11 +165,11 @@
 }
 
 .chip {
-  padding: 0.28rem 0.6rem;
-  border: 1px solid var(--ifm-color-emphasis-300);
+  padding: 0.28rem 0.62rem;
+  border: 1px solid var(--site-line);
   border-radius: 999px;
   background: var(--ifm-background-color);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
 }
 
 .timeline {
@@ -128,29 +178,37 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 1rem;
 }
 
 .job {
   display: grid;
-  grid-template-columns: 9.5rem 1fr;
+  grid-template-columns: 10.5rem 1fr;
   gap: 1rem 1.5rem;
+  padding: 1.2rem 1.25rem;
+  border: 1px solid var(--site-line);
+  border-radius: 16px;
+  background: var(--site-card);
 }
 
 .period {
-  color: var(--ifm-color-emphasis-600);
+  margin: 0.2rem 0 0;
+  color: var(--ifm-color-primary);
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
+  font-weight: 600;
 }
 
-.job h3 {
+.jobBody h3 {
   margin: 0 0 0.2rem;
-  font-size: 1.1rem;
+  font-family: var(--ifm-font-family-base);
+  font-size: 1.12rem;
+  letter-spacing: 0;
 }
 
 .jobMeta {
   margin: 0 0 0.7rem;
-  color: var(--ifm-color-emphasis-700);
+  color: var(--site-muted);
   font-size: 0.92rem;
 }
 
@@ -164,45 +222,76 @@
 }
 
 .earlier {
-  margin: 1.75rem 0 0;
-  max-width: 46rem;
-  color: var(--ifm-color-emphasis-700);
-  line-height: 1.6;
+  margin: 1.5rem 0 0;
+  max-width: 48rem;
+  color: var(--site-muted);
 }
 
-.eduGrid {
+.closeGrid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: 1.2fr 0.8fr;
   gap: 1.5rem;
 }
 
-.eduGrid ul {
-  margin: 0;
+.plainList {
+  margin: 0 0 1rem;
   padding-left: 1.1rem;
 }
 
-@media screen and (max-width: 768px) {
-  .hero {
-    padding: 1.75rem 0 2rem;
+.contactCard {
+  padding: 1.4rem 1.35rem 1.5rem;
+  border: 1px solid var(--site-line);
+  border-radius: 18px;
+  background: var(--site-card);
+}
+
+.contactCard .sectionLead {
+  margin-bottom: 1.1rem;
+}
+
+.contactLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.contactLinks a {
+  font-weight: 600;
+}
+
+@media screen and (max-width: 996px) {
+  .heroInner,
+  .closeGrid,
+  .skillGrid,
+  .labGrid {
+    grid-template-columns: 1fr 1fr;
   }
 
-  .heroInner {
+  .heroInner,
+  .closeGrid {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
   }
 
   .portrait {
     order: -1;
-    justify-self: center;
-    max-width: 180px;
+    justify-self: start;
+    max-width: 240px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .hero {
+    padding: 2.4rem 0 2.2rem;
   }
 
+  .facts,
+  .skillGrid,
+  .labGrid,
   .job {
     grid-template-columns: 1fr;
-    gap: 0.35rem;
   }
 
-  .eduGrid {
-    grid-template-columns: 1fr;
+  .section {
+    padding: 3rem 0;
   }
 }

@@ -4,7 +4,7 @@ Site estático em [Docusaurus](https://docusaurus.io/) com o perfil profissional
 
 **URL:** https://victorfpereira.github.io/labs-portfolio/
 
-A home apresenta a trajetória. A rota `/labs` lista os laboratórios. O currículo em PDF fica em `static/cv/`.
+A home apresenta a trajetória e os labs de estudo. A rota `/labs` lista o catálogo completo.
 
 ## Desenvolvimento local
 

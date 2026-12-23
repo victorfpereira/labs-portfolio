@@ -4,6 +4,7 @@ import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import {usePluginData} from '@docusaurus/useGlobalData';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import LabCard from '@site/src/components/LabCard';
 import {profile} from '@site/src/data/profile';
 import type {LabRepository} from '@site/plugins/github-labs-plugin';
 import {PLUGIN_NAME} from '@site/plugins/github-labs-plugin';
@@ -16,37 +17,48 @@ type PluginGlobalData = {
 
 export default function Home(): ReactNode {
   const data = usePluginData(PLUGIN_NAME) as PluginGlobalData | undefined;
-  const labCount = data?.labs.length ?? 0;
+  const labs = data?.labs ?? [];
   const photoSrc = useBaseUrl('/img/foto.jpg');
 
   return (
     <Layout
       title={profile.name}
-      description={`${profile.role}. Portfólio com labs em Java, mensageria e arquitetura.`}>
+      description={`${profile.role}. Portfólio com labs de estudo em Java, mensageria e arquitetura.`}>
       <header className={styles.hero}>
         <div className="container">
           <div className={styles.heroInner}>
             <div className={styles.heroCopy}>
+              <p className={styles.kicker}>{profile.role}</p>
               <Heading as="h1" className={styles.name}>
                 {profile.name}
               </Heading>
-              <p className={styles.role}>{profile.role}</p>
+              <p className={styles.intro}>{profile.intro}</p>
               <p className={styles.summary}>{profile.summary}</p>
-              <p className={styles.meta}>
-                <span>{profile.location}</span>
-                <a href={`mailto:${profile.email}`}>{profile.email}</a>
-                <a href={profile.linkedin}>LinkedIn</a>
-                <a href={profile.github}>GitHub</a>
-              </p>
+              <ul className={styles.facts}>
+                <li>
+                  <strong>{profile.years}</strong>
+                  <span>anos de experiência</span>
+                </li>
+                <li>
+                  <strong>Java</strong>
+                  <span>Spring Boot e APIs</span>
+                </li>
+                <li>
+                  <strong>{profile.location}</strong>
+                  <span>base atual</span>
+                </li>
+              </ul>
               <div className={styles.actions}>
                 <Link className="button button--primary button--lg" to="/labs">
-                  Ver labs{labCount > 0 ? ` (${labCount})` : ''}
+                  Ver labs de estudo
                 </Link>
-                <Link
+                <a
                   className="button button--secondary button--lg"
-                  href={profile.cvPath}>
-                  Baixar currículo
-                </Link>
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  Abrir LinkedIn
+                </a>
               </div>
             </div>
             <img
@@ -62,6 +74,35 @@ export default function Home(): ReactNode {
 
       <main>
         <section className={styles.section}>
+          <div className="container">
+            <div className={styles.sectionHead}>
+              <Heading as="h2" className={styles.sectionTitle}>
+                Labs de estudo
+              </Heading>
+              <p className={styles.sectionLead}>
+                Repositórios públicos em que registro experimentos de
+                mensageria, arquitetura e back-end. Cada lab é um estudo, não um
+                produto.
+              </p>
+            </div>
+            {labs.length > 0 ? (
+              <ul className={styles.labGrid}>
+                {labs.map((lab) => (
+                  <li key={lab.name}>
+                    <LabCard lab={lab} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className={styles.emptyLabs}>
+                Os labs aparecem aqui depois do próximo build, quando houver
+                repositórios públicos com sufixo -lab.
+              </p>
+            )}
+          </div>
+        </section>
+
+        <section className={`${styles.section} ${styles.sectionAlt}`}>
           <div className="container">
             <Heading as="h2" className={styles.sectionTitle}>
               Especialidades
@@ -86,7 +127,7 @@ export default function Home(): ReactNode {
           </div>
         </section>
 
-        <section className={`${styles.section} ${styles.sectionAlt}`}>
+        <section className={styles.section}>
           <div className="container">
             <Heading as="h2" className={styles.sectionTitle}>
               Experiência
@@ -99,7 +140,7 @@ export default function Home(): ReactNode {
               {profile.experience.map((job) => (
                 <li key={`${job.company}-${job.period}`} className={styles.job}>
                   <p className={styles.period}>{job.period}</p>
-                  <div>
+                  <div className={styles.jobBody}>
                     <h3>{job.role}</h3>
                     <p className={styles.jobMeta}>
                       {job.company} · {job.place}
@@ -117,22 +158,42 @@ export default function Home(): ReactNode {
           </div>
         </section>
 
-        <section className={styles.section}>
+        <section className={`${styles.section} ${styles.sectionAlt}`}>
           <div className="container">
-            <Heading as="h2" className={styles.sectionTitle}>
-              Formação
-            </Heading>
-            <div className={styles.eduGrid}>
-              <ul>
-                {profile.education.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <ul>
-                {profile.languages.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+            <div className={styles.closeGrid}>
+              <div>
+                <Heading as="h2" className={styles.sectionTitle}>
+                  Formação
+                </Heading>
+                <ul className={styles.plainList}>
+                  {profile.education.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <ul className={styles.plainList}>
+                  {profile.languages.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className={styles.contactCard}>
+                <Heading as="h2" className={styles.sectionTitle}>
+                  Contato
+                </Heading>
+                <p className={styles.sectionLead}>
+                  Para conversar sobre trabalho, arquitetura ou os labs.
+                </p>
+                <div className={styles.contactLinks}>
+                  <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    LinkedIn
+                  </a>
+                  <a href={profile.github}>GitHub</a>
+                </div>
+              </div>
             </div>
           </div>
         </section>

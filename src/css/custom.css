@@ -1,30 +1,149 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap');
 
-/* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
+  --ifm-font-family-base: 'IBM Plex Sans', system-ui, sans-serif;
+  --ifm-heading-font-family: 'Newsreader', Georgia, serif;
+  --ifm-font-family-monospace: 'IBM Plex Sans', ui-monospace, monospace;
+  --ifm-heading-font-weight: 600;
+  --ifm-font-weight-semibold: 600;
+  --ifm-line-height-base: 1.65;
+
+  --ifm-color-primary: #0b6fd4;
+  --ifm-color-primary-dark: #0a64bf;
+  --ifm-color-primary-darker: #095eb4;
+  --ifm-color-primary-darkest: #074d94;
+  --ifm-color-primary-light: #1b7ee0;
+  --ifm-color-primary-lighter: #2b88e4;
+  --ifm-color-primary-lightest: #4a9ae8;
+
+  --ifm-background-color: #f4f7fb;
+  --ifm-background-surface-color: #ffffff;
+  --ifm-navbar-background-color: rgba(244, 247, 251, 0.92);
+  --ifm-footer-background-color: #0b1a2e;
+  --ifm-footer-color: #d7e4f2;
+  --ifm-footer-link-color: #d7e4f2;
+  --ifm-footer-title-color: #ffffff;
+  --ifm-toc-border-color: #d5deea;
+  --ifm-color-emphasis-200: #e4ebf3;
+  --ifm-color-emphasis-300: #d0dbe8;
+  --ifm-global-radius: 12px;
+  --ifm-button-border-radius: 999px;
   --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --docusaurus-highlighted-code-line-bg: rgba(11, 111, 212, 0.12);
+
+  --site-ink: #102033;
+  --site-muted: #4d6074;
+  --site-line: #d5deea;
+  --site-card: #ffffff;
+  --site-hero: #eaf2fb;
+  --site-shadow: 0 18px 40px rgba(16, 32, 51, 0.08);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --ifm-color-primary: #4db4ff;
+  --ifm-color-primary-dark: #2ea6fb;
+  --ifm-color-primary-darker: #1c9cf8;
+  --ifm-color-primary-darkest: #0d84d8;
+  --ifm-color-primary-light: #6bc1ff;
+  --ifm-color-primary-lighter: #7cc8ff;
+  --ifm-color-primary-lightest: #9ad4ff;
+
+  --ifm-background-color: #08111d;
+  --ifm-background-surface-color: #0e1a2b;
+  --ifm-navbar-background-color: rgba(8, 17, 29, 0.9);
+  --ifm-footer-background-color: #060d16;
+  --ifm-color-emphasis-200: #1a2a3e;
+  --ifm-color-emphasis-300: #24364c;
+  --docusaurus-highlighted-code-line-bg: rgba(77, 180, 255, 0.16);
+
+  --site-ink: #e8eef6;
+  --site-muted: #9aadc2;
+  --site-line: #24364c;
+  --site-card: #0e1a2b;
+  --site-hero: #0b1828;
+  --site-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--site-ink);
+}
+
+h1,
+h2,
+h3,
+.navbar__title {
+  font-family: var(--ifm-heading-font-family);
+  letter-spacing: -0.03em;
+}
+
+.navbar {
+  box-shadow: none;
+  border-bottom: 1px solid var(--site-line);
+  backdrop-filter: blur(14px);
+}
+
+.navbar__logo {
+  height: 2rem;
+  margin-right: 0.65rem;
+}
+
+.navbar__title {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.navbar__link {
+  font-weight: 500;
+}
+
+.navbar__link--active {
+  color: var(--ifm-color-primary);
+}
+
+.button {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.footer__title {
+  font-family: var(--ifm-heading-font-family);
+  letter-spacing: -0.02em;
+}
+
+.menu__link {
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .button,
+  .button:hover,
+  .button:active {
+    transition: none;
+    transform: none;
+  }
 }

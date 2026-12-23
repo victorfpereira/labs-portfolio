@@ -17,8 +17,9 @@ function formatDate(iso: string): string {
 
 export default function LabCard({lab}: LabCardProps) {
   return (
-    <article className={clsx('card', styles.labCard)}>
+    <article className={clsx(styles.labCard)}>
       <div className={styles.cardBody}>
+        <p className={styles.kicker}>Lab de estudo</p>
         <h3 className={styles.title}>
           <Link href={lab.htmlUrl} className={styles.titleLink}>
             {lab.name}
@@ -32,21 +33,18 @@ export default function LabCard({lab}: LabCardProps) {
           <span className={styles.metaItem}>
             Atualizado em {formatDate(lab.updatedAt)}
           </span>
-          {lab.stargazersCount > 0 ? (
-            <span className={styles.metaItem}>★ {lab.stargazersCount}</span>
-          ) : null}
         </div>
         <div className={styles.actions}>
           <Link
             className="button button--primary button--sm"
             href={lab.htmlUrl}>
-            Ver no GitHub
+            Abrir no GitHub
           </Link>
           {lab.homepage ? (
             <Link
               className="button button--secondary button--sm"
               href={lab.homepage}>
-              Demo
+              Ver demo
             </Link>
           ) : null}
         </div>
