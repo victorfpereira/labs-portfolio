@@ -60,6 +60,7 @@ const config: Config = {
           to: '/',
           label: 'Sobre',
           position: 'left',
+          activeBaseRegex: '^(?:/labs-portfolio)?/?$',
         },
         {
           to: '/labs',
