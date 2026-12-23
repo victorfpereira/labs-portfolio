@@ -1,14 +1,24 @@
 .banner {
   width: 100%;
-  background: #05070d;
+  background: #050b16;
   line-height: 0;
 }
 
 .image {
-  display: block;
+  display: none;
   width: 100%;
   height: auto;
   max-width: 100%;
-  object-fit: contain;
-  object-position: center;
+}
+
+:global(html[data-theme='dark']) .imageDark {
+  display: block;
+}
+
+:global(html[data-theme='light']) .banner {
+  background: #f3f7fb;
+}
+
+:global(html[data-theme='light']) .imageLight {
+  display: block;
 }
