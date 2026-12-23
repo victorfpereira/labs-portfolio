@@ -6,8 +6,8 @@ const BANNER_ALT =
   'Victor Freire, Software Engineer — Building software that solves real problems. Java, Spring Boot, Software Architecture e Distributed Systems.';
 
 export default function SiteBanner(): ReactNode {
-  const darkSrc = useBaseUrl('/img/banner-dark.jpg');
-  const lightSrc = useBaseUrl('/img/banner-light.jpg');
+  const darkSrc = useBaseUrl('/img/banner_mini_dark.webp');
+  const lightSrc = useBaseUrl('/img/banner_mini_light.webp');
 
   return (
     <div className={styles.banner}>

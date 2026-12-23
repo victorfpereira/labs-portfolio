@@ -6,7 +6,7 @@ export const profile = {
   email: 'victor.desenvolvedor@gmail.com',
   linkedin: 'https://linkedin.com/in/developervf',
   github: 'https://github.com/victorfpereira',
-  cvPath: '/cv/Victor_Freire_Dev_Java_2026.pdf',
+  cvPath: '/cv/victor_freire_curriculo.pdf',
   summary:
     'Sou engenheiro de software sênior, com mais de 10 anos em Java e Spring Boot. Também mexo em Angular, React, Node.js e TypeScript quando o produto pede. Já passei por sistema financeiro de alta disponibilidade, P&D e chão de fábrica. No dia a dia trabalho com monólito, microsserviço, API-first, mensageria, segurança e observabilidade. Os labs deste site são o lugar em que eu registro o que estou estudando.',
   skills: [
