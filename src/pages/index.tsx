@@ -3,6 +3,7 @@ import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import {usePluginData} from '@docusaurus/useGlobalData';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import {profile} from '@site/src/data/profile';
 import type {LabRepository} from '@site/plugins/github-labs-plugin';
 import {PLUGIN_NAME} from '@site/plugins/github-labs-plugin';
@@ -16,6 +17,7 @@ type PluginGlobalData = {
 export default function Home(): ReactNode {
   const data = usePluginData(PLUGIN_NAME) as PluginGlobalData | undefined;
   const labCount = data?.labs.length ?? 0;
+  const photoSrc = useBaseUrl('/img/foto.jpg');
 
   return (
     <Layout
@@ -24,27 +26,36 @@ export default function Home(): ReactNode {
       <header className={styles.hero}>
         <div className="container">
           <div className={styles.heroInner}>
-            <Heading as="h1" className={styles.name}>
-              {profile.name}
-            </Heading>
-            <p className={styles.role}>{profile.role}</p>
-            <p className={styles.summary}>{profile.summary}</p>
-            <p className={styles.meta}>
-              <span>{profile.location}</span>
-              <a href={`mailto:${profile.email}`}>{profile.email}</a>
-              <a href={profile.linkedin}>LinkedIn</a>
-              <a href={profile.github}>GitHub</a>
-            </p>
-            <div className={styles.actions}>
-              <Link className="button button--primary button--lg" to="/labs">
-                Ver labs{labCount > 0 ? ` (${labCount})` : ''}
-              </Link>
-              <Link
-                className="button button--secondary button--lg"
-                href={profile.cvPath}>
-                Baixar currículo
-              </Link>
+            <div className={styles.heroCopy}>
+              <Heading as="h1" className={styles.name}>
+                {profile.name}
+              </Heading>
+              <p className={styles.role}>{profile.role}</p>
+              <p className={styles.summary}>{profile.summary}</p>
+              <p className={styles.meta}>
+                <span>{profile.location}</span>
+                <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                <a href={profile.linkedin}>LinkedIn</a>
+                <a href={profile.github}>GitHub</a>
+              </p>
+              <div className={styles.actions}>
+                <Link className="button button--primary button--lg" to="/labs">
+                  Ver labs{labCount > 0 ? ` (${labCount})` : ''}
+                </Link>
+                <Link
+                  className="button button--secondary button--lg"
+                  href={profile.cvPath}>
+                  Baixar currículo
+                </Link>
+              </div>
             </div>
+            <img
+              className={styles.portrait}
+              src={photoSrc}
+              alt={profile.name}
+              width={1024}
+              height={1024}
+            />
           </div>
         </div>
       </header>
